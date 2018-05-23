@@ -1,18 +1,18 @@
-The documentation for this project is at an early stage, so please bear with me. If you have any specific questions, do ask them in the [thread](http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=13882) over on Stardot.
+The documentation for this project is at an early stage, so please bear with me. If you have any specific questions, please do ask them in the [thread](http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=13882) over on Stardot.
 
 ### Overview
 
 Logic analyzers are widely available, yet they are seldom the tool of choice when it comes to debugging 6502-based computer systems. There are a number of reasons for this:
 
-1. To follow what the 6502 is doing, it's typically necessary to monitor the data bus (8 signals), the address bus (16 signals) plus a set of miscellaneous control lines (7 signals). This means a 32-channel logic analyzer must be used. These are out of the price range of many hobbyists.
+1. To follow what the 6502 is doing, it's typically necessary to monitor the data bus (8 signals), the address bus (16 signals) plus a set of miscellaneous control lines (7 signals). This means a 32-channel logic analyzer must be used. These are out of the price range of many hobbyists, and time consuming to hook up.
 
-1. It can be quite involved to work backwards from the values of externally visible bus signals to get an understanding of instruction stream being executed.
+1. It can be quite involved to work backwards from the values of externally visible bus signals to piece together then instruction stream being executed.
 
 1. Often the point of interest (a system malfunction), can be buried in many millions of correctly executed instructions, and conventional logic analyzers interfaces become unwieldy with this amount of data.
 
 This project enables a cheap (<£10) 16-channel USB logic analyzer to be used as an effective diagnostic tool for 6502-based computer systems, overcoming each of the above issues:
 
-1. Minimally just Phi2 (the system clock) and the data bus (D7..D0) need to be connected. Adding just a couple more control lines (Sync, RnW) can improve the results in certain cases, but these are optional.
+1. Minimally just Phi2 (the system clock) and D7..D0 (the data bus) need to be connected. Adding just a couple more control lines (Sync, RnW) can improve the results in certain cases, but these are optional.
 
 1. The values on the data bus are used to reconstruct the full 6502 machine state, including the internal processor registers, the external memory state, and the stream of instructions being executed.
 
@@ -29,12 +29,12 @@ The HP 16702B is a much more capable device (being based on a 150MHz PA-RISC Pro
 I then stumbled across Sigrok, an Open-Source signal analysis software suite that works with many different USB logic analyzers. It allows custom protocol decoders to be developed in python, and ships with one for the [Z80](https://sigrok.org/wiki/Protocol_decoder_HOWTO).
 
 Inspired by this, I started work on the [6502 Protocol Decoder](https://github.com/hoglet67/libsigrokdecode/tree/master/decoders/mos6502
-) for sigrok. At the same time, I started blogging my experiences in a series of posts on stardot:
+) for Sigrok. At the same time, I started blogging my experiences in a series of posts on stardot:
 [Open Source Logic Analyzer Experiments](http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=13882)
 
-Quite quickly is became apparent that Sigrok and it's python protocol decoders were painfully slow for this type of application. To decode 1-seconds worth of 6502 bus data was taking 1-2 minutes.
+It quickly became apparent that Sigrok and it's python protocol decoders were painfully slow for this type of application. Decoding 1-seconds worth of 6502 bus data was taking 1-2 minutes (on my 2009 vintage Linux workstation).
 
-Hence the current version of this tool is a standalone C program, which runs about 2x real time on my 2009 vintage Linux workstation.
+Hence the current version of this tool is a standalone C program, which runs ~100x faster then the python code in Sigrok.
 
 ### Blog Posts (on Stardot)
 
