@@ -1,3 +1,5 @@
+The documentation for this project is at an early stage, so please bear with me. If you have any specific questions, do ask them in the [thread](http://www.stardot.org.uk/forums/viewtopic.php?f=3&t=13882) over on Stardot.
+
 ### Overview
 
 Logic analyzers are widely available, yet they are seldom the tool of choice when it comes to debugging 6502-based computer systems. There are a number of reasons for this:
@@ -42,7 +44,7 @@ I've written up the adventures as a set of posts over on stardot, entitled Open 
 - [Part 3: Writing a 6502 Protocol Decoder](http://stardot.org.uk/forums/viewtopic.php?p=182742#p182742)
 - [Part 4: Synchronous capture, triggers and sigrok-cli](http://stardot.org.uk/forums/viewtopic.php?p=182743#p182743)
 - [Part 5: Using an uber-cheap FX2LP development board](http://stardot.org.uk/forums/viewtopic.php?p=182748#p182748)
-- [Part 6: Simplifying capture on the Beeb Model B](url=http://stardot.org.uk/forums/viewtopic.php?p=182757#p182757)
+- [Part 6: Simplifying capture on the Beeb Model B](http://stardot.org.uk/forums/viewtopic.php?p=182757#p182757)
 - [Part 7: Using Sigrok-cli / FX2 Logic Analyzer / 6502 Decoder on Windows](http://stardot.org.uk/forums/viewtopic.php?p=182769#p182769)
 
 ### Example of the current decoder (taken from Part 6)
@@ -72,4 +74,75 @@ D9F0 : C5 01    : CMP 01        A=00 X=04 Y=00 SP=FE N=1 V=? D=0 I=1 Z=0 C=0
 D9F2 : F0 09    : BEQ D9FD      A=00 X=04 Y=00 SP=FE N=1 V=? D=0 I=1 Z=0 C=0
 D9F4 : C8       : INY           A=00 X=04 Y=01 SP=FE N=0 V=? D=0 I=1 Z=0 C=0
 D9F5 : D0 F7    : BNE D9EE      A=00 X=04 Y=01 SP=FE N=0 V=? D=0 I=1 Z=0 C=0
+```
+### Command Line Options
+
+There are a growing number of command line options. For now, please refer to the built-in help.
+```
+dmb@quadhog:~/atom/6502Decoder$ ./decode6502 --help
+Usage: decode6502 [OPTION...] [FILENAME]
+
+Decoder for 6502/65C02 logic analyzer capture files.
+
+FILENAME must be a binary capture file with 16 bit samples.
+
+If FILENAME is omitted, stdin is read instead.
+
+The default bit assignments for the input signals are:
+ - data: bit  0 (assumes 8 consecutive bits)
+ -  rnw: bit  8
+ - sync: bit  9
+ -  rdy: bit 10
+ - phi2: bit 11
+ -  rst: bit 14
+
+To specify that an input is unconnected, include the option with an empty
+BITNUM. e.g. --sync=
+
+If phi2 is not connected the capture file should contain one sample per
+falling edge of phi2.
+
+If rdy is not connected a value of '1' is assumed.
+
+If sync is not connected a heuristic based decoder is used. This works well,
+but can take several instructions to lock onto the instruction stream.
+Use of sync, is preferred.
+
+If RST is not connected, an alternative is to specify the reset vector:
+ - D9CD (D9 is the high byte, CD is the low byte)
+ - A9D9CD (optionally, also specify the first opcode, LDA # in this case)
+
+
+  -a, --address              Show address of instruction.
+  -b, --byte                 Byte samples
+  -c, --c02                  Enable 65C02 mode.
+      --data=BITNUM          The start bit number for data
+  -d, --debug=LEVEL          Sets debug level (0 1 or 2)
+  -e, --emulate              Enable emulation, for error checking.
+  -f, --bbcfwa               Show BBC floating poing work areas.
+  -h, --hex                  Show hex bytes of instruction.
+  -i, --instruction          Show instruction.
+  -m, --machine=MACHINE      Enable machine specific behaviour
+      --phi2[=BITNUM]        The bit number for phi2, blank if unconnected
+  -p, --profile[=PARAMS]     Profile code execution.
+  -q, --quiet                Set all the show options to off.
+      --rdy[=BITNUM]         The bit number for rdy, blank if unconnected
+      --rnw[=BITNUM]         The bit number for rnw
+      --rst[=BITNUM]         The bit number for rst, blank if unconnected
+  -r, --rockwell             Enable additional rockwell instructions.
+      --sync[=BITNUM]        The bit number for sync, blank if unconnected
+  -s, --state                Show register/flag state.
+  -t, --trigger=ADDRESS      Trigger on address.
+  -u, --undocumented         Enable undocumented 6502 opcodes (currently
+                             incomplete)
+      --vecrst[=HEX]         The reset vector, black if not known
+  -y, --cycles               Show number of bus cycles.
+  -?, --help                 Give this help list
+      --usage                Give a short usage message
+  -V, --version              Print program version
+
+Mandatory or optional arguments to long options are also mandatory or optional
+for any corresponding short options.
+
+Report bugs to <dave@hoglet.com>.
 ```
