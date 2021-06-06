@@ -6,7 +6,7 @@ Logic analyzers are widely available, yet they are seldom the tool of choice whe
 
 1. To follow what the 6502 is doing, it's typically necessary to monitor the data bus (8 signals), the address bus (16 signals) plus a set of miscellaneous control lines (7 signals). This means a 32-channel logic analyzer must be used. These are out of the price range of many hobbyists, and time consuming to hook up.
 
-1. It can be quite involved to work backwards from the values of externally visible bus signals to piece together then instruction stream being executed.
+1. It can be quite involved to work backwards from the values of the externally visible bus signals to piece together the instruction stream being executed.
 
 1. Often the point of interest (a system malfunction), can be buried in many millions of correctly executed instructions, and conventional logic analyzers interfaces become unwieldy with this amount of data.
 
