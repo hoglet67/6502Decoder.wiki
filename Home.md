@@ -82,19 +82,31 @@ There are a growing number of command line options. For now, please refer to the
 dmb@quadhog:~/atom/6502Decoder$ ./decode6502 --help
 Usage: decode6502 [OPTION...] [FILENAME]
 
-Decoder for 6502/65C02 logic analyzer capture files.
+Decoder for 6502/65C02/65C816 logic analyzer capture files.
 
-FILENAME must be a binary capture file with 16 bit samples.
+FILENAME must be a binary capture file containing:
+- 16 bit samples (of the data bus and control signals), or
+-  8-bit samples (of the data bus), if the --byte option is present.
 
 If FILENAME is omitted, stdin is read instead.
 
-The default bit assignments for the input signals are:
+The default sample bit assignments for the 6502/65C02 signals are:
  - data: bit  0 (assumes 8 consecutive bits)
  -  rnw: bit  8
  - sync: bit  9
  -  rdy: bit 10
- - phi2: bit 11
  -  rst: bit 14
+ - phi2: bit 15
+
+The default sample bit assignments for the 65C816 signals are:
+ - data: bit  0 (assumes 8 consecutive bits)
+ -  rnw: bit  8
+ -  vpa: bit  9
+ -  rdy: bit 10
+ -  vda: bit 11
+ -    e: bit 12
+ -  rst: bit 14
+ - phi2: bit 15
 
 To specify that an input is unconnected, include the option with an empty
 BITNUM. e.g. --sync=
@@ -104,40 +116,83 @@ falling edge of phi2.
 
 If rdy is not connected a value of '1' is assumed.
 
-If sync is not connected a heuristic based decoder is used. This works well,
-but can take several instructions to lock onto the instruction stream.
-Use of sync, is preferred.
+If sync (or vda/vpa) is not connected a heuristic based decoder is used.
+This works well, but can take several instructions to lock onto the
+instruction stream. Use of sync (or vda/vpa) is recommended.
 
 If RST is not connected, an alternative is to specify the reset vector:
  - D9CD (D9 is the high byte, CD is the low byte)
  - A9D9CD (optionally, also specify the first opcode, LDA # in this case)
 
+If --debug=1 is specified, each instruction is preceeded by it's sample
+values.
 
-  -a, --address              Show address of instruction.
-  -b, --byte                 Byte samples
-  -c, --c02                  Enable 65C02 mode.
-      --data=BITNUM          The start bit number for data
-  -d, --debug=LEVEL          Sets debug level (0 1 or 2)
-  -e, --emulate              Enable emulation, for error checking.
-  -f, --bbcfwa               Show BBC floating poing work areas.
-  -h, --hex                  Show hex bytes of instruction.
-  -i, --instruction          Show instruction.
-  -m, --machine=MACHINE      Enable machine specific behaviour
-      --phi2[=BITNUM]        The bit number for phi2, blank if unconnected
-  -p, --profile[=PARAMS]     Profile code execution.
-  -q, --quiet                Set all the show options to off.
-      --rdy[=BITNUM]         The bit number for rdy, blank if unconnected
-      --rnw[=BITNUM]         The bit number for rnw
-      --rst[=BITNUM]         The bit number for rst, blank if unconnected
-  -r, --rockwell             Enable additional rockwell instructions.
-      --sync[=BITNUM]        The bit number for sync, blank if unconnected
-  -s, --state                Show register/flag state.
-  -t, --trigger=ADDRESS      Trigger on address.
-  -u, --undocumented         Enable undocumented 6502 opcodes (currently
-                             incomplete)
-      --vecrst[=HEX]         The reset vector, black if not known
-  -y, --cycles               Show number of bus cycles.
+The --mem= option controls the memory access logging and modelling. The value
+is three hex nibbles: WRM, where W controls write logging, R controls read
+logging, and M controls modelling.
+Each of the three nibbles has the same semantics:
+ - bit 3 applies to stack accesses
+ - bit 2 applies to data accesses
+ - bit 1 applies to pointer accesses
+ - bit 0 applies to instruction accesses
+Examples:
+ --mem=00F models (and verifies) all accesses, but with minimal extra logging
+ --mem=F0F would additional log all writes
+
+
+ General options:
+  -b, --byte                 Enable byte-wide sample mode
+      --bbctube              BBC tube protocol decoding
+  -c, --cpu=CPU              Sets CPU type (6502, 65c02, r65c02, 65c816)
+  -d, --debug=LEVEL          Sets the debug level (0 or 1)
+  -m, --machine=MACHINE      Enable machine (beeb,elk,master) defaults
+      --mem[=HEX]            Memory modelling (see above)
+  -p, --profile[=PARAMS]     Profile code execution
+      --skip[=HEX]           Skip the first n samples
+  -t, --trigger=ADDRESS      Trigger on address
+      --vecrst[=HEX]         Reset vector, optionally preceeded by the first
+                             opcode (e.g. A9D9CD)
+
+ Output options:
+  -a, --address              Show address of instruction
+  -f, --bbcfwa               Show BBC floating-point work areas
+  -h, --hex                  Show hex bytes of instruction
+  -i, --instruction          Show instruction disassembly
+  -q, --quiet                Set all the output options to off
+  -r, --showromno            Show BBC rom no for address 8000..BFFF
+  -s, --state                Show register/flag state
+  -y, --cycles               Show number of bus cycles
+
+ Signal defintion options:
+      --data=BITNUM          Bit number for data (default  0)
+      --e[=BITNUM]           Bit number for e    (default 12) (65C816)
+      --phi2[=BITNUM]        Bit number for phi2 (default 15)
+      --rdy[=BITNUM]         Bit number for rdy  (default 10)
+      --rnw[=BITNUM]         Bit number for rnw  (default  8)
+      --rst[=BITNUM]         Bit number for rst  (default 14)
+      --sync[=BITNUM]        Bit number for sync (default  9) (6502/65C02)
+      --vda[=BITNUM]         Bit number for vda  (default 11) (65C816)
+      --vpa[=BITNUM]         Bit number for vpa  (default  9) (65C816)
+
+ Additional 6502/65C02 options:
+      --sp[=HEX]             Initial value of the Stack Pointer register
+  -u, --undocumented         Enable undocumented opcodes
+
+ Additional 65C816 options:
+      --db[=HEX]             Initial value of the Data Bank register
+      --dp[=HEX]             Initial value of the Direct Page register
+      --emul[=HEX]           Initial value of the E flag
+      --ms[=HEX]             Initial value of the M flag
+      --pb[=HEX]             Initial value of the Program Bank register
+      --sp[=HEX]             Initial value of the Stack Pointer register
+      --xs[=HEX]             Initial value of the X flag
+
   -?, --help                 Give this help list
       --usage                Give a short usage message
   -V, --version              Print program version
+
+Mandatory or optional arguments to long options are also mandatory or optional
+for any corresponding short options.
+
+Report bugs to <dave@hoglet.com>.
 ```
