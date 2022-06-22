@@ -46,19 +46,32 @@ Initially the FX2 board should be disconnected from the Pi.
 
 ## Installing Raspberry Pi OS Lite
 
-This guide assumes you are starting with a blank SD Card.
+This guide assumes you are starting with a blank SD Card inserted in your PC's card reader.
 
-Install the latest version of Raspberry Pi OS Lite (32-bit) from here:
-* https://www.raspberrypi.com/software/operating-systems/
+Install the latest version of Raspberry Pi OS Lite (32-bit) using the [Raspbery Pi Imager](https://www.raspberrypi.com/software):
+* Click on Operating System and choose the Raspberry Pi OS Lite (32 bit) which can be found under the Raspberry Pi OS (Other menu)
+* Click on Storage and choose the the SD card you have just inserted
+* Click on the "Cog" icon and
+   * Enter a hostname
+   * Enter a default user name and password
+   * Select your WiFi network (and if necessary enter the credentials)
+   * Click the check-box to enable remote SSH access
+* Click Write
 
-During first boot you will be prompted to create a new user (the default pi user no longer exists). You might also for convenience want to enable remote SSH access.
+The process will take a few minutes, after which you will be promted to remove the SD Card
 
-Login to the console as the user you have just created.
+Setup the Pi as follows:
+- insert the SD Card
+- connect a USB keyboard 
+- connect a HDMI monitor
 
-Run the following commands:
+Power up the Pi, and wait a few minutes while it resizes the SD card and reboots a couple of times.
+
+Once the system has booted, login over ssh, or on the console, and run the following command:
 ```
-echo "blacklist usbtest" | sudo tee /etc/modprobe.d/blacklist-usbtest
+echo "blacklist usbtest" | sudo tee /etc/modprobe.d/blacklist-usbtest.conf
 ```
+
 The prevents the Kernel's usbtest model from loading when the fx2 device is plugged in.
 
 ## Building the 6502 Decoder and fx2pipe
@@ -142,7 +155,7 @@ Make sure the power switch on the FX board is depressed.
 
 Run the following command on the Raspberry Pi:
 ```
-fx2pipe -a -n=4M > capture1.bin
+sudo fx2pipe -a -n=4M > capture1.bin
 ```
 You should see fx2pipe start, but then hang waiting for the external clock to start.
 
