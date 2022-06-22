@@ -1,4 +1,9 @@
-* [Introduction](#indroduction)
+* [Introduction](#introduction)
+* [Configuring the FX2 board](#configuring-the-fx2-board)
+* [Installing Raspberry Pi OS Lite](#installing-raspberry-pi-os-lite)
+* [Building the 6502 Decoder and fx2pipe](#building-the-6502-decoder-and-fx2pipe)
+* [Connecting the FX2 to the 6502](#connecting-the-fx2-to-the-6502)
+* [Capturing Data](#capturing-data)
 
 ## Introduction
 
@@ -83,7 +88,7 @@ sudo cp fx2pipe/fx2pipe /usr/local/bin
 cd -
 ```
 
-## Connecting the FX2 device to the 6502
+## Connecting the FX2 to the 6502
 
 There are various ways this can be done:
 * Using a 40-pin DIP clip (e.g. 3M) and DuPont cables (any machine)
@@ -123,7 +128,7 @@ Connect up the FX2 device to the 40-pin DIP clip:
 You also need to make one connection on the FX2 board itself to enable the external clock mode:
 * GND -> PA4
 
-## Capturing data
+## Capturing Data
 
 Start with the target machine powered off and the FX2 board unplugged from the Pi.
 
