@@ -14,6 +14,8 @@ We have not tested other Pi Models, but it's very likely only the Raspberry Pi 4
 This guide specifically covers capturing using hardware based on the Cyress FX2 (CY7C68013A) device. The developer board for this device is widely available for about £10. The most common type seen is the [LCSoft CY7C68013A Mini Board](
 https://sigrok.org/wiki/Lcsoft_Mini_Board).
 
+[[ images/lcsoft_mini.jpg ]]
+
 The most widely used open source logic analyzer software is [sigrok](https://sigrok.org/wiki/Main_Page). The FX2 device is supported in sigrok, but this does not include ability to capture using an external clock. Using an external clock for appilcations like the 6502 decoder is critical for two reasons:
 * it ensures the bus sample is taken at exactly the right point in the bus cycle
 * it minimises the amount of data captured, to just one sample per bus cycle
