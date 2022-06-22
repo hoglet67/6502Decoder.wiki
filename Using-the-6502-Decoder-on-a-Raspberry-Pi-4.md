@@ -7,7 +7,7 @@
 
 ## Introduction
 
-This guide covers installing and running the 6502 decoder and fx2pipe capture software on a Raspberry Pi 4.
+This guide covers building and running the 6502 decoder and fx2pipe capture software on a Raspberry Pi 4.
 
 We have not tested other Pi Models, but it's very likely only the Raspberry Pi 4 will have suffient horse power to stream continuously from USB-2 to SD card without dropping packets.
 
