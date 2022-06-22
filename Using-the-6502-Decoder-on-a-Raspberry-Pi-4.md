@@ -20,7 +20,7 @@ The most widely used open source logic analyzer software is [sigrok](https://sig
 
 To capture using an external clock requires the use of a seperate program, called fx2pipe, which uses libusb to talk to the FX2 hardware directly. The sources for fx2pipe are included in the 6502Decoder repository, and this guide covers building this program for the Raspberry Pi.
 
-Using the fx2pipe program and the FX2 hardware, it's possible to make 16-bit captures using an external clock of upto 12MHz. The amount of data that can be captures is essentially unlimited, as the setup supports continuous streaming over USB, to a file on the file system.
+Using the fx2pipe program and the FX2 hardware, it's possible to make 16-bit captures using an external clock of upto 12MHz. The amount of data that can be captured is essentially unlimited, as the FX2 supports continuous streaming over USB-2, to a file on the file system.
 
 The original source of the fx2pipe software is:
 * http://www.triplespark.net/elec/periph/USB-FX2/software/fx2pipe.html
@@ -40,7 +40,9 @@ The FX2 developer boards typically have a jumper that configures the USB PID/VID
 
 It's recommended you leave the jumper off.
 
-Initially leave the FX2 board unplugged from the Pi.
+If the board had two jumpers, the second one just enables LED, so it can be left off as well.
+
+Initially the FX2 board should be disconnected from the Pi.
 
 ## Installing Raspberry Pi OS Lite
 
