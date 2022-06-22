@@ -167,7 +167,7 @@ The capture1.bin file should be ~4MB in size (16-bits for 1 second at 2MHz)
 
 To test the capture file, try processing it through the 6502 Decoder:
 ```
-6502decode --machine=beeb --clk= -ahiys capture1.bin > capture1.log
+decode6502 --machine=beeb --phi2= -ahiys capture1.bin > capture1.log
 ```
 (the --machine option picks appropriate defaults for the specified machine) 
 
