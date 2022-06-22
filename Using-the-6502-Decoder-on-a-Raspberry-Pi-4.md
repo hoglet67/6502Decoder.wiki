@@ -109,18 +109,18 @@ cd -
 
 There are various ways this can be done:
 * Using a 40-pin DIP clip (e.g. 3M) and DuPont cables (any machine)
-* Using KenLowe's 40-pin DIP breakout board (any machine)
-* Using DuPont cables on the Acorn Tube port (Model B only)
-* Using Myelin's FX2 Cartridge (Master, Electron or Model B)
+* Using [KenLowe's 40-pin DIP breakout board](https://stardot.org.uk/forums/viewtopic.php?p=262496#p262496) (any machine)
+* Using DuPont cables on the Acorn Tube connector (Model B only)
+* Using [Myelin's FX2 Cartridge](https://stardot.org.uk/forums/viewtopic.php?t=14319) (Master, Electron or Model B)
 
-It's not recommened to do this using individual grabbers, as they will invariably fall off.
+It's not recommened to do this using individual grabbers, as they invariably fall off.
 
 If you are buying a 40-pin DIP test clip, I recommend the 3M or Pomona brands:
 * 3M 923690-40 (alloy)
 * 3M 923739-40 (gold)
 * Pomona DIP CLIP 4140-A
 
-(but avoid the 3M versions with nail heads as it's not possible to connect DuPont cables to them).
+(avoid the 3M versions with "nail" heads as it's not possible to connect DuPont cables to them).
 
 This guide assumes you have a 40-pin DIP clip.
 
