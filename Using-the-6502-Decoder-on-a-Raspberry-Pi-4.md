@@ -1,3 +1,5 @@
+* [Introduction](#indroduction)
+
 ## Introduction
 
 This guide covers installing and running the 6502 decoder and fx2pipe capture software on a Raspberry Pi 4.
@@ -52,7 +54,7 @@ echo "blacklist usbtest" | sudo tee /etc/modprobe.d/blacklist-usbtest
 ```
 The prevents the Kernel's usbtest model from loading when the fx2 device is plugged in.
 
-** Building the 6502 Decoder and fx2pipe
+## Building the 6502 Decoder and fx2pipe
 
 Start by installing the necessary dependencies:
 ```
@@ -118,7 +120,7 @@ Connect up the FX2 device to the 40-pin DIP clip:
 * 6502 pin 37 (Phi0) => RDY1 (sometime labelled SLWR)
 ```
 
-You calso need to make one connection on the FX2 board itself to enable the external clock mode:
+You also need to make one connection on the FX2 board itself to enable the external clock mode:
 * GND -> PA4
 
 ## Capturing data
