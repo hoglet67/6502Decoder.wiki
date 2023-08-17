@@ -1,6 +1,6 @@
 # Introduction
 
-Development boards based on the Cypress (now Infineon) FX2 chipset (the CY7C68013A) are widely available for ~£10-£20. These boards can be used as cheap 8-bit/16 bit USB logic analyzers.
+Development boards based on the Cypress (now Infineon) FX2 chipset (the [CY7C68013A](https://www.infineon.com/dgdl/Infineon-CY7C68013A_CY7C68014A_CY7C68015A_CY7C68016A_EZ-USB_FX2LP_USB_Microcontroller_High-Speed_USB_Peripheral_Controller-DataSheet-v31_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0ec9f7974252)) are widely available for ~£10-£20. These boards can be used as cheap 8-bit/16 bit USB logic analyzers.
 
 One use of such a logic analyer is in debugging 8-bit microprocessor based computer systems. The logic analyzer is setup to capture the microprocessor data bus, and optionally a small number of control signals. Open source software (the 6502/6809/Z80 Decoder) can then be used to post-process the binary data into a human readable form, showing the instructions executed and the machine state.
 
@@ -29,6 +29,10 @@ Rd:   D9D9 = FE
 Rd:   FE4E = 80
 D9D7 : AD 4E FE : LDA FE4E       : A=80 X=FF Y=?? SP=FF N=1 V=? D=0 I=1 Z=0 C=?
 ```
+There are instruction decoders available for several populat microprocessors:
+* [6502 Decoder](https://github.com/hoglet67/6502Decoder) (which also supports the 65C02 and the 65C816)
+* [6809 Decoder](https://github.com/hoglet67/6809Decoder) (which also supports the 6309)
+* [Z80 Decoder](https://github.com/hoglet67/Z80Decoder)
 
 This page covers the differences between the FX2 analyzer boards that are commonly available (in 2023):
 * [LCSoft Mini board details](#lcsoft-mini-board-details)
@@ -215,9 +219,3 @@ It's best to explicitely tie these pins to GND/3V3 via resistors, as many of the
 
 In practice the maxiumum clock speed is limited by the USB-2 transfer rate, and the data width. In 16-bit mode the limit appears to be 20MHz. In 8-bit mode the limit is 40MHz. This value is also likely to depend on the speed of the host.
 
-# References
-
-* [6502 Decoder](https://github.com/hoglet67/6502Decoder)
-* [6809 Decoder](https://github.com/hoglet67/6809Decoder)
-* [Z80 Decoder](https://github.com/hoglet67/Z80Decoder)
-* [CY7C68013A datasheet](https://www.infineon.com/dgdl/Infineon-CY7C68013A_CY7C68014A_CY7C68015A_CY7C68016A_EZ-USB_FX2LP_USB_Microcontroller_High-Speed_USB_Peripheral_Controller-DataSheet-v31_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0ec9f7974252)
