@@ -28,7 +28,7 @@ Rd:   D9D9 = FE
 Rd:   FE4E = 80
 D9D7 : AD 4E FE : LDA FE4E       : A=80 X=FF Y=?? SP=FF N=1 V=? D=0 I=1 Z=0 C=?
 ```
-There are instruction decoders available for several populat microprocessors:
+There are instruction decoders available for several popular microprocessors:
 * [6502 Decoder](https://github.com/hoglet67/6502Decoder) (which also supports the 65C02 and the 65C816)
 * [6809 Decoder](https://github.com/hoglet67/6809Decoder) (which also supports the 6309)
 * [Z80 Decoder](https://github.com/hoglet67/Z80Decoder)
@@ -39,7 +39,7 @@ This page covers the differences between the FX2 analyzer boards that are common
 
 The page also gives some guidance on the tools that can be used to capture data:
 * [Capturing data with Sigrok](#capturing-data-with-sigrok)
-* [Capturing data with fx2pipe](#apturing-data-with-fx2pipe)
+* [Capturing data with fx2pipe](#capturing-data-with-fx2pipe)
 
 # LCSoft Mini board details
 
@@ -73,7 +73,7 @@ References:
 There are a number of differences between the Geeetech and LCSoft boards:
 
 Connector differences:
-* There is one connector pin that is 3V3 on the LCSoft board, and GND on the Geeetech board. If you are designing an adapter for the FX2 board, it's best to leave tis pin unconnected.
+* There is one connector pin that is 3V3 on the LCSoft board, and GND on the Geeetech board. If you are designing an adaptor for the FX2 board, it's best to leave this pin unconnected.
 * There is an error on the silk-screen: **the labels RDY0 and RDY1 are swapped**. So the external clock needs to be connected to the pin labelled RDY0, not RDY1. This pin is in the same physical position on both boards.
 
 Jumper differences:
@@ -110,7 +110,7 @@ When capturing with Sigrok, the FX2 analyzer always samples data using it's own 
 
 There is no hard and fast rule as to what over-sampling factor is necessary for a reliable instruction trace. This is actually system dependent, as it depends on how long the 6502 data bus is stable before the falling edge of Phi2. In a BBC micro, with a 2MHz 6502, it's typically necessary to sample at 12MHz to get an error-free trace.
 
-Sigrok supports a limited set of discrete sample rates, for example: 1MHz, 2MHz, 3MHz, 4MHz, 6MHz, 8MHz, 12MHz, 24MHz. Newer versions of sigrok also support 48MHz, but I haven't found this to be reliable on my system (which is an old Core2Quad machine). Speeds above 12MHz are only availble with a capture width of 8 bits.
+Sigrok supports a limited set of discrete sample rates, for example: 1MHz, 2MHz, 3MHz, 4MHz, 6MHz, 8MHz, 12MHz, 24MHz. Newer versions of sigrok also support 48MHz, but I haven't found this to be reliable on my system (which is an old Core2Quad machine). Speeds above 12MHz are only available with a capture width of 8 bits.
 
 For these reasons, I prefer to use a different capture tool: fx2pipe.
 
@@ -119,7 +119,7 @@ For these reasons, I prefer to use a different capture tool: fx2pipe.
 fx2pipe is an an open source project developed by Wolfgang Wieser. The original web page is here:
 http://www.triplespark.net/elec/periph/USB-FX2/software/fx2pipe.html
 
-When capturing with fx2pipe there is more flexibility in how the FX2 analyzer is configured. It's possible to configure the FX2 analyzer to capture data using an external clock. This minimises the amount of data that needs to be transferred (i.e. no oversampling is needed). It also improves reliablility, because the data is sampled at the current point in the bus cycle, on the falling edhe of the 6502 clock.
+When capturing with fx2pipe there is more flexibility in how the FX2 analyzer is configured. It's possible to configure the FX2 analyzer to capture data using an external clock. This minimises the amount of data that needs to be transferred (i.e. no oversampling is needed). It also improves reliability, because the data is sampled at the current point in the bus cycle, on the falling edge of the 6502 clock.
 
 I would recommend using the version of fx2pipe in the 6502Decoder repository, as this has a couple of improvements on the original.
 https://github.com/hoglet67/6502Decoder/tree/master/fx2pipe
