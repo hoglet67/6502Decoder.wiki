@@ -37,12 +37,54 @@ Rd:   D9DC = F0
 Rd:   D9DD = 09
 D9DC : F0 09    : BEQ D9E7       : A=00 X=FF Y=?? SP=FE N=0 V=? D=0 I=1 Z=1 C=1
 ```
-The rest of this page contains some guidance on:
 
-* Capturing data with Sigrok
-* Capturing data with fx2pipe
-* LCSoft Mini board details
-* Geeetech board detail
+This page covers the differences between the FX2 analyzer boards that are commonly available (in 2023):
+* [LCSoft Mini board details(#lcsoft-mini-board-details)
+* [Geeetech board detail(#geeetech-board-details)
+
+The page also gives some guidance on the tools that can be used to capture data:
+* [Capturing data with Sigrok](#capturing-data-with-sigrok)
+* [Capturing data with fx2pipe](#apturing-data-with-fx2pipe)
+
+
+# LCSoft Mini board details
+
+[[ images/fx2/lcsoft.png ]]
+
+References:
+* [LCSoft Mini Schematic](https://www.coreboot.org/images/6/60/Fx2lp_lcsoft_schematic_A.pdf)
+* [LCSoft Mini Page on Sigrok Wiki](https://sigrok.org/wiki/Lcsoft_Mini_Board)
+
+The jumper J1 connects the A0 input of the EEPROM to VCC:
+* when the jumper is fitted, the USB Vendor/Product ID is read from the EEPROM
+* when the jumper is missing, the USB Vendor/Product ID defaults to 04b4:8613.
+
+I prefer to remove this jumper, as the contents of the EEPROM are supplier specific, and can affect the operation of the board. However, the default ID 04b4:8613 is often claimed by a diagnostic module called usbtest, which prevents fx2pipe working. So you need to make sure the usbtest module is blacklisted by your kernel. On Ubuntu, you add the following line to /etc/modprobe.d/blacklist.conf
+```
+# The USBtest module, interferes with fx2pipe
+blacklist usbtest
+```
+
+# Geeetech board details
+
+[[ images/fx2/geeetech.jpg ]]
+
+References:
+* [Geeetech Wiki](https://www.geeetech.com/wiki/index.php/CY7C68013)
+
+There are a number of differences between the Geeetech and LCSoft boards:
+
+Connector Differences:
+* There is one connector pin that is 3V3 on the LCSoft board, and GND on the Geeetech board. If you are designing an adapter for the FX2 board, it's best to leave tis pin unconnected.
+* There is an error on the silk-screen: the labels RDY0 and RDY1 are swapped. So the external clock needs to be connected to the pin labelled RDY0, not RDY1. This pin is in the same physical position on both board.
+
+Jumper J1 on the Geetech board connects the anodes of LEDs D1/D2 to 3.3. These LEDs are connected to PA0 and PA1. The setting og this jumper should not matter.
+
+Jumper J2 connects the A0 input of the EEPROM to GND:
+* when the jumper is missing, the USB Vendor/Product ID is read from the EEPROM
+* when the jumper is fitted, the USB Vendor/Product ID defaults to 04b4:8613.
+
+This jumper must be fitted, otherwise captures from fx2pipe will not work. We don't currently understand what configuration data in the EEPROM is interfering with fx2pipe. But user gfoot on 6502.org found this was indeed the case. See [here](
 
 # Capturing data with Sigrok
 
@@ -177,47 +219,6 @@ To use this mode, the inputs of the FX2 analyzer should be connected as follows:
 It's best to explicitely tie these pins to GND/3V3 via resistors, as many of the pins are bidirectional. That said, I generally omit the pullups (as unconnected inputs seem to float high), and make the connections to GND directly.
 
 In practice the maxiumum clock speed is limited by the USB-2 transfer rate, and the data width. In 16-bit mode the limit appears to be 20MHz. In 8-bit mode the limit is 40MHz. This value is also likely to depend on the speed of the host.
-
-# LCSoft Mini board details
-
-[[ images/fx2/lcsoft.png ]]
-
-References:
-* [LCSoft Mini Schematic](https://www.coreboot.org/images/6/60/Fx2lp_lcsoft_schematic_A.pdf)
-* [LCSoft Mini Page on Sigrok Wiki](https://sigrok.org/wiki/Lcsoft_Mini_Board)
-
-The jumper J1 connects the A0 input of the EEPROM to VCC:
-* when the jumper is fitted, the USB Vendor/Product ID is read from the EEPROM
-* when the jumper is missing, the USB Vendor/Product ID defaults to 04b4:8613.
-
-I prefer to remove this jumper, as the contents of the EEPROM are supplier specific, and can affect the operation of the board. However, the default ID 04b4:8613 is often claimed by a diagnostic module called usbtest, which prevents fx2pipe working. So you need to make sure the usbtest module is blacklisted by your kernel. On Ubuntu, you add the following line to /etc/modprobe.d/blacklist.conf
-```
-# The USBtest module, interferes with fx2pipe
-blacklist usbtest
-```
-
-# Geeetech board details
-
-[[ images/fx2/geeetech.jpg ]]
-
-References:
-* [Geeetech Wiki](https://www.geeetech.com/wiki/index.php/CY7C68013)
-
-There are a number of differences between the Geeetech and LCSoft boards:
-
-Connector Differences:
-* There is one connector pin that is 3V3 on the LCSoft board, and GND on the Geeetech board. If you are designing an adapter for the FX2 board, it's best to leave tis pin unconnected.
-* There is an error on the silk-screen: the labels RDY0 and RDY1 are swapped. So the external clock needs to be connected to the pin labelled RDY0, not RDY1. This pin is in the same physical position on both board.
-
-Jumper J1 on the Geetech board connects the anodes of LEDs D1/D2 to 3.3. These LEDs are connected to PA0 and PA1. The setting og this jumper should not matter.
-
-Jumper J2 connects the A0 input of the EEPROM to GND:
-* when the jumper is missing, the USB Vendor/Product ID is read from the EEPROM
-* when the jumper is fitted, the USB Vendor/Product ID defaults to 04b4:8613.
-
-This jumper must be fitted, otherwise captures from fx2pipe will not work. We don't currently understand what configuration data in the EEPROM is interfering with fx2pipe. But user gfoot on 6502.org found this was indeed the case. See [here](
-
-
 
 # References
 
