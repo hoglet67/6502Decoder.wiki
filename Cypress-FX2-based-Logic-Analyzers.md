@@ -37,6 +37,12 @@ Rd:   D9DC = F0
 Rd:   D9DD = 09
 D9DC : F0 09    : BEQ D9E7       : A=00 X=FF Y=?? SP=FE N=0 V=? D=0 I=1 Z=1 C=1
 ```
+The rest of this page contains some guidance on:
+
+* Capturing data with Sigrok
+* Capturing data with fx2pipe
+* LCSoft Mini board details
+* Geeetech board detail
 
 ## Capturing data with Sigrok
 
