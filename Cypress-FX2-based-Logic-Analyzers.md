@@ -41,6 +41,8 @@ The page also gives some guidance on the tools that can be used to capture data:
 
 # LCSoft Mini board details
 
+This board is branded LCSOFT on the silk screen, and has the reset button on the opposite side as the USB connector:
+
 [[ images/fx2/lcsoft.png ]]
 
 References:
@@ -58,6 +60,8 @@ blacklist usbtest
 ```
 
 # Geeetech board details
+
+This board is unbranded on the silk screen, and has the reset button on the same side as the USB connector:
 
 [[ images/fx2/geeetech.jpg ]]
 
