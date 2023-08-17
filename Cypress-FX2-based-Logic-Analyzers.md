@@ -60,9 +60,13 @@ To trigger on one of the inputs, e.g. the rising edge of D14 (normally connected
 ```
 --trigger D14=r
 ```
-When capturing with Sigrok, the FX2 analyzer always samples data using it's own internal clock. So data bus samples are asynchronous to the microprocessor data bus. Consequently, it's necessary to sample at a much higher frequency than the microprocessor clock (over-sampling). 
+When capturing with Sigrok, the FX2 analyzer always samples data using it's own internal clock. So data bus samples are asynchronous to the microprocessor clock. Consequently, it's necessary to sample at a much higher frequency than the microprocessor clock (over-sampling) to get an error-free trace.
 
-There is no hard and fast rule as to what over-sampling factor is necessary for a reliable instruction trace. This is actually system dependent, and depends on how long the 6502 data bus is stable before the falling edge of Phi2. In a BBC micro, with a 2MHz 6502, it's typically necessary to sample at 12MHz to get an error-free trace.
+There is no hard and fast rule as to what over-sampling factor is necessary for a reliable instruction trace. This is actually system dependent, as it depends on how long the 6502 data bus is stable before the falling edge of Phi2. In a BBC micro, with a 2MHz 6502, it's typically necessary to sample at 12MHz to get an error-free trace.
+
+The sigrok also supports a relatively limited set of sample rates, for example: 1MHz, 2MHz, 3MHz, 4MHz, 6MHz, 8MHz, 12MHz, 24MHz.
+
+For these reason, I prefer to use a different capture tool: fx2pipe.
 
 ## Capturing data with fx2pipe
 
@@ -84,6 +88,41 @@ make
 sudo make install
 ```
 This will install fx2pipe to /usr/local/bin
+
+You can see all the options available with:
+```
+$ fx2pipe --help
+USAGE: fx2pipe [option|assignment]...
+Long options:
+  --help       print this
+  --version    print version information
+Short options: (Can be compined into single option)
+  -i           run in IN direction, i.e. read data from USB EP6 (default)
+  -o           run in OUT direction, i.e. write data to USB EP2
+  -0           no stdio; send NULs / throw away read data (for timing)
+  -8,-w        use 8bit / 16bit (default) wide fifo bus on FX2 side
+  -2,-3,-4     use double, triple or quad (default) buffered FX2 fifo
+  -s,-a        run in sync (default) / async slave fifo mode
+  -O,-I        shortcut for -o0, -i0, respectively
+Assignments: (Leading '-' can be left away)
+  -d=NN        use n-th (unconfigured) FX2 device (start with NN=0, default)
+  -d=VID:PID[:N] use N-th device with specified VID and PID
+  -n=NNN       stop after NNN bytes; suffix k,M,G for mult. with 2^10,20,30
+  -bs=NNN      set IO block size to NNN, max 16384 (default 16384)
+  -ps=NN       set pipeline size (number of URBs; default 16)
+  -sched=P[,N] set scheduling policy P ("fifo" or "rr") and prio N
+  -fw=PATH     use specified firmware IHX file instead of built-in one
+               omit path to not download any firmware (just reset device)
+  -ifclk=[x|30[o]|48[o]][i] specify interface clock:
+               x -> external; 30,48 -> internal clock 30/48MHz, suffix 'o'
+               to enable output to IFCLK pin, 'i' to invert IFCLK
+  -cko=[12|24|48][o|z][i] specify 8051 frequency in MHz (default: 48) and
+               CLKOUT pin: output 'o' (default), tristate 'z', invert 'i'
+
+fx2pipe - pipe data in or out of an Cypress FX2 device (CY7C6801x[A])
+          Copyright (c) 2006--2011 by Wolfgang Wieser; License: GPL
+```
+These optionas generally take sensible defaults.
 
 There are two modes supported by fx2pipe that allow the use of an external clock:
 
