@@ -38,10 +38,9 @@ The page also gives some guidance on the tools that can be used to capture data:
 * [Capturing data with Sigrok](#capturing-data-with-sigrok)
 * [Capturing data with fx2pipe](#apturing-data-with-fx2pipe)
 
-
 # LCSoft Mini board details
 
-This board is branded LCSOFT on the silk screen, and has the reset button on the opposite side as the USB connector:
+This board is branded LCSOFT on the silk screen, has one jumper, and has the reset button on the opposite side to the USB connector:
 
 [[ images/fx2/lcsoft.png ]]
 
@@ -61,7 +60,7 @@ blacklist usbtest
 
 # Geeetech board details
 
-This board is unbranded on the silk screen, and has the reset button on the same side as the USB connector:
+This board is unbranded on the silk screen, has two jumpers, and has the reset button on the same side as the USB connector:
 
 [[ images/fx2/geeetech.jpg ]]
 
