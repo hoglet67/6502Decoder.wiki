@@ -185,14 +185,13 @@ With the (modified) version of fx2pipe in this repository, this will capture on 
 To use this mode, the inputs of the FX2 analyzer should be connected as follows:
 * PB7..0 are the lower 8 bits of data input
 * PD7..0 are the upper 8 bits of data input (16 bit wide mode only)
-* IFCLK z
 * RDY0 (SLRD) tie to 3V3 with a 1K resistor
 * RDY1 (SLWR) is the external clock, which should be less than 7MHz
 * PA2 (SLOE) tie to 3V3 with a 1K resistor
 * PA4 (FIFOADR0) tie to GND a 1K resistor
 * PA5 (FIFOADR0) tie to 3V3 with a 1K resistor
 
-It's best to explicitely tie these pins to GND/3V3 via resistors, as many of the pins are bidirectional. That said, I generally omit the pullups (as unconnected inputs seem to float high), and make the connections to GND directly.
+It's best to explicitly tie these pins to GND/3V3 via resistors, as many of the pins are bidirectional. That said, I generally omit the pullups (as unconnected inputs seem to float high), and make the connections to GND directly.
 
 ## Slave FIFO synchronous write
 
@@ -214,7 +213,7 @@ To use this mode, the inputs of the FX2 analyzer should be connected as follows:
 * PA4 (FIFOADR0) tie to GND a 1K resistor
 * PA5 (FIFOADR0) tie to 3V3 with a 1K resistor
 
-It's best to explicitely tie these pins to GND/3V3 via resistors, as many of the pins are bidirectional. That said, I generally omit the pullups (as unconnected inputs seem to float high), and make the connections to GND directly.
+It's best to explicitly tie these pins to GND/3V3 via resistors, as many of the pins are bidirectional. That said, I generally omit the pullups (as unconnected inputs seem to float high), and make the connections to GND directly.
 
 In practice the maxiumum clock speed is limited by the USB-2 transfer rate, and the data width. In 16-bit mode the limit appears to be 20MHz. In 8-bit mode the limit is 40MHz. This value is also likely to depend on the speed of the host.
 
