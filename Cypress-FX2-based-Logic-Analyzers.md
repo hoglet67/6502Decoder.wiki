@@ -44,8 +44,6 @@ The open source Sigrok software includes support for the FX2 analyzer.
 
 Sigrok builds are available on Windows, Linux and MacOS.
 
-When capturing with Sigrok, the FX2 analyzer always samples data using it's own internal clock. So data bus samples are asynchronous to the microprocessor data bus. Consequently, it's necessary to sample at a much higher frequency than the microprocessor clock. For example, with a 2MHz 6502 it's typically necessary to sample at 12MHz to get an error-free trace.
-
 Here'e an example sigrok-cli command:
 ```
 sigrok-cli -d fx2lafw --config samplerate=12MHz -o data.bin -O binary --continuous 
@@ -62,6 +60,9 @@ To trigger on one of the inputs, e.g. the rising edge of D14 (normally connected
 ```
 --trigger D14=r
 ```
+When capturing with Sigrok, the FX2 analyzer always samples data using it's own internal clock. So data bus samples are asynchronous to the microprocessor data bus. Consequently, it's necessary to sample at a much higher frequency than the microprocessor clock (over-sampling). 
+
+There is no hard and fast rule as to what over-sampling factor is necessary for a reliable instruction trace. This is actually system dependent, and depends on how long the 6502 data bus is stable before the falling edge of Phi2. In a BBC micro, with a 2MHz 6502, it's typically necessary to sample at 12MHz to get an error-free trace.
 
 ## Capturing data with fx2pipe
 
