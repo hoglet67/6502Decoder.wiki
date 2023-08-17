@@ -31,8 +31,8 @@ D9D7 : AD 4E FE : LDA FE4E       : A=80 X=FF Y=?? SP=FF N=1 V=? D=0 I=1 Z=0 C=?
 ```
 
 This page covers the differences between the FX2 analyzer boards that are commonly available (in 2023):
-* [LCSoft Mini board details(#lcsoft-mini-board-details)
-* [Geeetech board detail(#geeetech-board-details)
+* [LCSoft Mini board details](#lcsoft-mini-board-details)
+* [Geeetech board details](#geeetech-board-details)
 
 The page also gives some guidance on the tools that can be used to capture data:
 * [Capturing data with Sigrok](#capturing-data-with-sigrok)
