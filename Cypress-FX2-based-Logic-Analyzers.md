@@ -28,14 +28,6 @@ Rd:   D9D8 = 4E
 Rd:   D9D9 = FE
 Rd:   FE4E = 80
 D9D7 : AD 4E FE : LDA FE4E       : A=80 X=FF Y=?? SP=FF N=1 V=? D=0 I=1 Z=0 C=?
-Rd:   D9DA = 0A
-D9DA : 0A       : ASL A          : A=00 X=FF Y=?? SP=FF N=0 V=? D=0 I=1 Z=1 C=1
-Rd:   D9DB = 48
-Wr:   01FF = 00
-D9DB : 48       : PHA            : A=00 X=FF Y=?? SP=FE N=0 V=? D=0 I=1 Z=1 C=1
-Rd:   D9DC = F0
-Rd:   D9DD = 09
-D9DC : F0 09    : BEQ D9E7       : A=00 X=FF Y=?? SP=FE N=0 V=? D=0 I=1 Z=1 C=1
 ```
 
 This page covers the differences between the FX2 analyzer boards that are commonly available (in 2023):
