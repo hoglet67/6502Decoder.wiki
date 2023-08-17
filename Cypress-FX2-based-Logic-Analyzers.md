@@ -72,17 +72,17 @@ References:
 
 There are a number of differences between the Geeetech and LCSoft boards:
 
-Connector Differences:
+Connector differences:
 * There is one connector pin that is 3V3 on the LCSoft board, and GND on the Geeetech board. If you are designing an adapter for the FX2 board, it's best to leave tis pin unconnected.
 * There is an error on the silk-screen: the labels RDY0 and RDY1 are swapped. So the external clock needs to be connected to the pin labelled RDY0, not RDY1. This pin is in the same physical position on both board.
 
-Jumper J1 on the Geetech board connects the anodes of LEDs D1/D2 to 3.3. These LEDs are connected to PA0 and PA1. The setting og this jumper should not matter.
+Jumper J1 on the Geetech board connects the anodes of LEDs D1/D2 to 3V3. These LEDs are connected to PA0 and PA1. The setting of this jumper should not matter.
 
 Jumper J2 connects the A0 input of the EEPROM to GND:
 * when the jumper is missing, the USB Vendor/Product ID is read from the EEPROM
 * when the jumper is fitted, the USB Vendor/Product ID defaults to 04b4:8613.
 
-This jumper must be fitted, otherwise captures from fx2pipe will not work. We don't currently understand what configuration data in the EEPROM is interfering with fx2pipe. But user gfoot on 6502.org found this was indeed the case. See [here](
+This jumper must be fitted, otherwise captures from fx2pipe will not work. We don't currently understand what configuration data in the EEPROM is interfering with fx2pipe. But user gfoot on 6502.org found this was indeed the case. See [here](http://forum.6502.org/viewtopic.php?f=12&t=7710&p=102210&hilit=rdy0#p102206)
 
 # Capturing data with Sigrok
 
