@@ -119,7 +119,7 @@ For these reasons, I prefer to use a different capture tool: fx2pipe.
 fx2pipe is an an open source project developed by Wolfgang Wieser. The original web page is here:
 http://www.triplespark.net/elec/periph/USB-FX2/software/fx2pipe.html
 
-When capturing with fx2pipe there is more flexibility in how the FX2 analyzer is configured. It's possible to configure the FX2 analyzer to capture data using an external clock. Capturing on either the positive or negative edge is possible.
+When capturing with fx2pipe there is more flexibility in how the FX2 analyzer is configured. It's possible to configure the FX2 analyzer to capture data using an external clock. This minimises the amount of data that needs to be transferred (i.e. no oversampling is needed). It also improves reliablility, because the data is sampled at the current point in the bus cycle, on the falling edhe of the 6502 clock.
 
 I would recommend using the version of fx2pipe in the 6502Decoder repository, as this has a couple of improvements on the original.
 https://github.com/hoglet67/6502Decoder/tree/master/fx2pipe
