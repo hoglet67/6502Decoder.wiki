@@ -44,7 +44,7 @@ The rest of this page contains some guidance on:
 * LCSoft Mini board details
 * Geeetech board detail
 
-## Capturing data with Sigrok
+# Capturing data with Sigrok
 
 The open source Sigrok software includes support for the FX2 analyzer.
 
@@ -74,7 +74,7 @@ The sigrok also supports a relatively limited set of sample rates, for example: 
 
 For these reason, I prefer to use a different capture tool: fx2pipe.
 
-## Capturing data with fx2pipe
+# Capturing data with fx2pipe
 
 fx2pipe is an an open source project developed by Wolfgang Wieser. The original web page is here:
 http://www.triplespark.net/elec/periph/USB-FX2/software/fx2pipe.html
